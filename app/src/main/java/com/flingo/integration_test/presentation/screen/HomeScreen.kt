@@ -12,7 +12,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.androidx.compose.koinViewModel
 import kotlinx.coroutines.launch
 import com.flingo.integration_test.data.model.VideoItem
 import com.flingo.integration_test.presentation.viewmodel.HomeViewModel
@@ -21,7 +21,7 @@ import com.flingo.integration_test.presentation.viewmodel.HomeViewModel
 @Composable
 fun HomeScreen(
     onVideoClick: (String) -> Unit,
-    viewModel: HomeViewModel = viewModel()
+    viewModel: HomeViewModel = koinViewModel()
 ) {
     val uiState = viewModel.uiState.collectAsStateWithLifecycle().value
     val coroutineScope = rememberCoroutineScope()

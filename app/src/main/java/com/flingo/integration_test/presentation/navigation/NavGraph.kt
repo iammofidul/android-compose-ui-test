@@ -11,11 +11,12 @@ import com.flingo.integration_test.data.repository.VideoRepository
 import com.flingo.integration_test.presentation.screen.HomeScreen
 import com.flingo.integration_test.presentation.screen.LoginScreen
 import com.flingo.integration_test.presentation.screen.VideoPlayerScreen
+import org.koin.compose.koinInject
 import kotlinx.coroutines.runBlocking
 
 @Composable
 fun NavGraph(navController: NavHostController) {
-    val videoRepository = remember { VideoRepository() }
+    val videoRepository: VideoRepository = koinInject()
     val videos = remember {
         runBlocking { videoRepository.getVideos() }
     }

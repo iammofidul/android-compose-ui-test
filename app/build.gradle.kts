@@ -70,6 +70,10 @@ dependencies {
     // ExoPlayer
     implementation(libs.exoplayer)
     
+    // Koin for Dependency Injection
+    implementation(libs.koin.android)
+    implementation(libs.koin.androidx.compose)
+    
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

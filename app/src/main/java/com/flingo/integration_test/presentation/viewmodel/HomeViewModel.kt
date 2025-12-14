@@ -16,7 +16,7 @@ data class HomeUiState(
 )
 
 class HomeViewModel(
-    private val videoRepository: VideoRepository = VideoRepository()
+    private val videoRepository: VideoRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
