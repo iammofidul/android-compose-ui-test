@@ -52,28 +52,38 @@ class HomeScreenTest {
 
     @Test
     fun homeScreen_displaysVideoTitles() {
-        // Wait for videos to load
+        // Wait for videos to load - wait for card first
         composeTestRule.waitForIdle()
         composeTestRule.waitUntil(timeoutMillis = 5000) {
             composeTestRule.onAllNodesWithTag("video_card_1").fetchSemanticsNodes().isNotEmpty()
         }
 
-        // Check that video titles are displayed
-        composeTestRule.onNodeWithTag("video_title_1")
+        // Wait a bit more for content to render
+        composeTestRule.waitForIdle()
+        
+        // Check that video titles are displayed - look for the full title
+        composeTestRule.waitUntil(timeoutMillis = 3000) {
+            composeTestRule.onAllNodesWithText("Big Buck Bunny - Episode 1", substring = true)
+                .fetchSemanticsNodes().isNotEmpty()
+        }
+        composeTestRule.onNodeWithText("Big Buck Bunny - Episode 1", substring = true)
             .assertIsDisplayed()
-            .assertTextContains("Big Buck Bunny")
     }
 
     @Test
     fun homeScreen_displaysVideoDescriptions() {
-        // Wait for videos to load
+        // Wait for videos to load - wait for card first, then check description
         composeTestRule.waitForIdle()
         composeTestRule.waitUntil(timeoutMillis = 5000) {
             composeTestRule.onAllNodesWithTag("video_card_1").fetchSemanticsNodes().isNotEmpty()
         }
 
-        // Check that video descriptions are displayed
-        composeTestRule.onNodeWithTag("video_description_1")
+        // Wait a bit more for content to render
+        composeTestRule.waitForIdle()
+        
+        // Check that video descriptions are displayed by looking for description text
+        // The description contains "A large and lovable rabbit"
+        composeTestRule.onNodeWithText("A large and lovable rabbit", substring = true)
             .assertIsDisplayed()
     }
 
